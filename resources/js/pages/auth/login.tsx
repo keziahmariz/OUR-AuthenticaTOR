@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import AppLogoIcon from '@/components/app-logo-icon';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import { Input } from '@/components/ui/input';
@@ -22,11 +23,7 @@ export default function Login({ status }: Props) {
                 {/* Icon */}
                 <div className="mb-7 flex justify-center">
                     <div className="flex h-12 w-full items-center justify-center rounded-full bg-white lg:h-32 dark:bg-[#211b1b]">
-                        <img
-                            src="/authenticator-icon.svg"
-                            alt="Authenticator"
-                            className="h-12 w-14 lg:h-24 lg:w-28"
-                        />
+                        <AppLogoIcon className="h-12 w-14 lg:h-24 lg:w-28" />
                     </div>
                 </div>
 

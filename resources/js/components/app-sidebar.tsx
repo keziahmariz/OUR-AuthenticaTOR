@@ -11,6 +11,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import { uploadTor } from '@/routes';
 import { edit as editAcademicPrograms } from '@/routes/academic-programs';
@@ -26,7 +27,8 @@ const mainNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
-    const { can } = usePage().props;
+    const { can, name } = usePage().props;
+    const { setOpenMobile } = useSidebar();
     const adminNavItems: NavItem[] = [];
 
     if (can.manageSignatures) {
@@ -46,12 +48,21 @@ export function AppSidebar() {
     }
 
     return (
-        <Sidebar collapsible="icon" variant="inset">
-            <SidebarHeader>
+        <Sidebar collapsible="icon">
+            <SidebarHeader className="border-b border-sidebar-border">
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="lg" asChild>
-                            <Link href={uploadTor()} prefetch>
+                        <SidebarMenuButton
+                            size="lg"
+                            asChild
+                            className="gap-3 group-data-[collapsible=icon]:p-1.5!"
+                        >
+                            <Link
+                                href={uploadTor()}
+                                aria-label={name}
+                                onClick={() => setOpenMobile(false)}
+                                prefetch
+                            >
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
@@ -59,14 +70,14 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <SidebarContent>
-                <NavMain items={mainNavItems} />
+            <SidebarContent className="gap-5 py-5">
+                <NavMain label="Workspace" items={mainNavItems} />
                 {adminNavItems.length > 0 && (
                     <NavMain label="Management" items={adminNavItems} />
                 )}
             </SidebarContent>
 
-            <SidebarFooter>
+            <SidebarFooter className="border-t border-sidebar-border">
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

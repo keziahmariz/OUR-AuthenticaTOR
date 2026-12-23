@@ -14,13 +14,7 @@ import { edit as editWelcomeContent } from '@/routes/welcome-content';
 import type { NavItem } from '@/types';
 
 export default function SettingsLayout({ children }: PropsWithChildren) {
-    const { can } = usePage().props as {
-        can?: {
-            manageWelcomeContent?: boolean;
-            manageSignatures?: boolean;
-            manageAcademicPrograms?: boolean;
-        };
-    };
+    const { can } = usePage().props;
 
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
@@ -28,85 +22,85 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
         {
             title: 'Profile',
             href: edit(),
-            icon: null,
         },
         {
             title: 'Security',
             href: editSecurity(),
-            icon: null,
         },
         {
             title: 'Appearance',
             href: editAppearance(),
-            icon: null,
         },
-        ...(can?.manageWelcomeContent
+        ...(can.manageWelcomeContent
             ? [
                   {
                       title: 'Welcome content',
                       href: editWelcomeContent(),
-                      icon: null,
                   },
               ]
             : []),
-        ...(can?.manageSignatures
+        ...(can.manageSignatures
             ? [
                   {
                       title: 'Signatures',
                       href: editSignatures(),
-                      icon: null,
                   },
               ]
             : []),
-        ...(can?.manageAcademicPrograms
+        ...(can.manageAcademicPrograms
             ? [
                   {
                       title: 'Academic programs',
                       href: editAcademicPrograms(),
-                      icon: null,
                   },
               ]
             : []),
     ];
 
     return (
-        <div className="px-4 py-6">
+        <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
             <Heading
                 title="Settings"
                 description="Manage your profile and account settings"
             />
 
-            <div className="flex flex-col lg:flex-row lg:space-x-12">
-                <aside className="w-full max-w-xl lg:w-48">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:gap-6">
+                <aside className="w-full rounded-xl border bg-card p-2 shadow-xs lg:w-52 lg:shrink-0">
                     <nav
-                        className="flex flex-col space-y-1 space-x-0"
+                        className="flex flex-wrap gap-1 lg:flex-col"
                         aria-label="Settings"
                     >
-                        {sidebarNavItems.map((item, index) => (
-                            <Button
-                                key={`${toUrl(item.href)}-${index}`}
-                                size="sm"
-                                variant="ghost"
-                                asChild
-                                className={cn('w-full justify-start', {
-                                    'bg-muted': isCurrentOrParentUrl(item.href),
-                                })}
-                            >
-                                <Link href={item.href}>
-                                    {item.icon && (
-                                        <item.icon className="h-4 w-4" />
-                                    )}
-                                    {item.title}
-                                </Link>
-                            </Button>
-                        ))}
+                        {sidebarNavItems.map((item) => {
+                            const isActive = isCurrentOrParentUrl(item.href);
+
+                            return (
+                                <Button
+                                    key={toUrl(item.href)}
+                                    variant="ghost"
+                                    asChild
+                                    className={cn('justify-start', {
+                                        'bg-accent font-semibold text-accent-foreground':
+                                            isActive,
+                                    })}
+                                >
+                                    <Link
+                                        href={item.href}
+                                        aria-current={
+                                            isActive ? 'page' : undefined
+                                        }
+                                    >
+                                        {item.title}
+                                    </Link>
+                                </Button>
+                            );
+                        })}
                     </nav>
                 </aside>
 
                 <Separator className="my-6 lg:hidden" />
 
-                <div className="flex-1 md:max-w-2xl">
-                    <section className="max-w-xl space-y-12">
+                <div className="min-w-0 flex-1 rounded-xl border bg-card p-4 shadow-xs sm:p-6">
+                    <section className="max-w-3xl space-y-10">
                         {children}
                     </section>
                 </div>

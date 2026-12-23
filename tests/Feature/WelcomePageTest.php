@@ -17,6 +17,7 @@ test('welcome page is displayed', function () {
         ->assertInertia(
             fn (Assert $page) => $page
                 ->component('welcome')
+                ->where('name', config('app.name'))
                 ->where('content.hero.line_highlight', 'TOR Forgeries')
                 ->where('content.metrics.training_samples', '135K+')
                 ->where('content.metrics.f1_score', '0.90')
