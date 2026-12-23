@@ -8,8 +8,13 @@ test('welcome page is displayed', function () {
 
     $this->get(route('home'))
         ->assertOk()
+        ->assertSee([
+            '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">',
+            '<link rel="icon" href="/authenticator-icon.svg" type="image/svg+xml" sizes="any">',
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
+        ], false)
         ->assertInertia(
-            fn(Assert $page) => $page
+            fn (Assert $page) => $page
                 ->component('welcome')
                 ->where('content.hero.line_highlight', 'TOR Forgeries')
                 ->where('content.metrics.training_samples', '135K+')
@@ -42,7 +47,7 @@ test('welcome page displays stored cms content', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertInertia(
-            fn(Assert $page) => $page
+            fn (Assert $page) => $page
                 ->component('welcome')
                 ->where('content.hero.line_highlight', 'Custom Highlight')
                 ->where('content.metrics.training_samples', '999K+'),
