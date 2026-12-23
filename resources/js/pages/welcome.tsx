@@ -98,7 +98,7 @@ const fallbackImages = {
     logo: '/usep-logo-small.png',
     heroBackground: '/welcome-hero-background.png',
     heroBackgroundMobile: '/welcome-hero-background-mobile.png',
-    torPreview: '/welcome-tor-preview.svg',
+    torPreview: '/welcome-tor-preview.png',
 } satisfies Record<keyof WelcomeImages | 'heroBackgroundMobile', string>;
 
 const aboutIcons = [FileArchive, ScanSearch, BadgeCheck] as const;

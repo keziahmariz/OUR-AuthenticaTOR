@@ -9,7 +9,7 @@ test('welcome page is displayed', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertInertia(
-            fn (Assert $page) => $page
+            fn(Assert $page) => $page
                 ->component('welcome')
                 ->where('content.hero.line_highlight', 'TOR Forgeries')
                 ->where('content.metrics.training_samples', '135K+')
@@ -18,7 +18,7 @@ test('welcome page is displayed', function () {
                 ->where('content.thesis.cards.3.label', 'TRAINING SAMPLES')
                 ->where('images.logo', '/usep-logo-small.png')
                 ->where('images.heroBackground', '/welcome-hero-background.png')
-                ->where('images.torPreview', '/welcome-tor-preview.svg'),
+                ->where('images.torPreview', '/welcome-tor-preview.png'),
         );
 });
 
@@ -42,7 +42,7 @@ test('welcome page displays stored cms content', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertInertia(
-            fn (Assert $page) => $page
+            fn(Assert $page) => $page
                 ->component('welcome')
                 ->where('content.hero.line_highlight', 'Custom Highlight')
                 ->where('content.metrics.training_samples', '999K+'),
