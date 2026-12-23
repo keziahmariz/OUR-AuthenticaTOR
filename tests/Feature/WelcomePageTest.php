@@ -10,7 +10,8 @@ test('welcome page is displayed', function () {
         ->assertOk()
         ->assertSee([
             '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">',
-            '<link rel="icon" href="/authenticator-icon.svg" type="image/svg+xml" sizes="any">',
+            '<link rel="icon" href="/authenticator-icon-light.svg" type="image/svg+xml" sizes="any">',
+            '<link rel="icon" href="/authenticator-icon.svg" type="image/svg+xml" sizes="any" media="(prefers-color-scheme: light)">',
             '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
         ], false)
         ->assertInertia(
